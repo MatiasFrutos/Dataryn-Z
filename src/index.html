@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dataryn</title>
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <div id="scrim" hidden></div>
+    <aside id="side">
+      <div class="brand">
+        <svg viewBox="0 0 512 512" width="24" height="24" aria-hidden="true"><rect width="512" height="512" rx="112" fill="var(--accent)"/><g fill="none" stroke="#faf9f5" stroke-width="30" stroke-linecap="round"><ellipse cx="256" cy="168" rx="104" ry="38"/><path d="M152 168v176M360 168v176M152 256a104 38 0 0 0 208 0M152 344a104 38 0 0 0 208 0"/></g></svg>
+        <span>Dataryn</span>
+      </div>
+      <nav id="nav">
+        <div class="area g1"><div class="grp-t">Trabajo</div>
+          <button data-p="home"><i>◐</i>Inicio</button>
+          <button data-p="work"><i>›_</i>Consultas</button>
+          <button data-p="schema"><i>◇</i>Diagrama</button></div>
+        <div class="area g2"><div class="grp-t">Administración</div>
+          <button data-p="admin"><i>▤</i>Servidor</button>
+          <button data-p="io"><i>⇅</i>Importar / exportar</button>
+          <button data-p="history"><i>↺</i>Historial</button></div>
+        <div class="area g3"><div class="grp-t">Sistema</div>
+          <button data-p="settings"><i>⚙</i>Ajustes</button>
+          <button id="toggle-ai"><i>✦</i>Asistente</button></div>
+      </nav>
+      <div class="sec"><span>Servidores</span><button id="add-conn" class="icon" title="Registrar servidor">+</button></div>
+      <div id="conns"></div>
+      <div id="dbbox" class="side-search dbrow" hidden><select id="dbsel" title="Base de datos del servidor"></select><button id="new-db" class="icon" title="Nueva base de datos">+</button></div>
+      <div class="sec" id="tree-sec"><span>Tablas</span><button id="refresh" class="icon" title="Actualizar">↻</button></div>
+      <div class="side-search"><input id="tree-q" placeholder="Buscar tabla…" autocomplete="off"></div>
+      <div id="tree"></div>
+    </aside>
+    <main id="main">
+      <div id="ctxbar"><button id="menu" class="icon" title="Menú">☰</button><span id="ctx-info"></span><div id="topt">
+        <button id="tp-q" class="tb" title="Nueva consulta (Ctrl+T)">＋ <span>Consulta</span></button>
+        <button id="tp-t" class="tb" title="Nueva tabla">▦</button>
+        <button id="tp-r" class="tb" title="Actualizar tablas">↻</button>
+        <button id="tp-th" class="tb" title="Cambiar tema">☾</button>
+        <button id="tp-lang" class="tb" title="Idioma">🌐 <span id="tp-lc">ES</span></button>
+        <button id="tp-ai" class="tb" title="Asistente">✦</button>
+        <button id="tp-help" class="tb" title="Manual (F1)">?</button>
+        <button id="pal-btn" class="tb" title="Paleta de comandos (Ctrl+K)">⌘K</button>
+      </div></div>
+      <div id="bar">
+        <div id="tabs"></div>
+        <button id="new-q" class="icon" title="Nueva consulta">+</button>
+        <button id="new-t" class="ghost">Nueva tabla</button>
+      </div>
+      <div id="view"></div>
+      <footer id="foot"><span id="ft-res" title="Consumo de Dataryn"></span><span class="sp"></span><span class="ft-c">© <span id="ft-y"></span> Zernyx Tech Studio</span><span class="ft-c muted">Dataryn 0.1 · Creado por Zernyx Tech Studio</span></footer>
+    </main>
+    <aside id="ai" hidden>
+      <div class="ai-head"><span>Asistente</span><span><label class="inline auto" title="Ejecutar cambios no destructivos sin pedir confirmación"><input type="checkbox" id="ai-auto">Auto</label><button id="ai-clear" class="ghost sm">Limpiar</button><button id="ai-settings" class="ghost sm">Ajustes</button></span></div>
+      <div id="msgs"></div>
+      <div id="ai-quick"><button data-q="explain">Explicar</button><button data-q="optimize">Optimizar</button><button data-q="fix">Corregir</button><button data-q="summary">Resumir BD</button><button data-q="audit">Auditar</button></div>
+      <div class="ai-in">
+        <textarea id="ai-in" rows="3" placeholder="Pregunta sobre tu base de datos…"></textarea>
+        <button id="ai-send" class="primary">Enviar</button>
+      </div>
+    </aside>
+  </div>
+  <dialog id="dlg"></dialog>
+  <div id="toast" hidden></div>
+  <script src="util.js"></script>
+  <script src="xlsx.js"></script>
+  <script src="grid.js"></script>
+  <script src="editor.js"></script>
+  <script src="tabletools.js"></script>
+  <script src="admin.js"></script>
+  <script src="pages.js"></script>
+  <script src="app.js"></script>
+  <script src="agent.js"></script>
+  <script src="editor2.js"></script>
+  <script src="admin2.js"></script>
+  <script src="admin3.js"></script>
+  <script src="i18n.js"></script>
+  <script src="envs.js"></script>
+  <script src="palette.js"></script>
+  <script src="tools2.js"></script>
+  <script src="tools3.js"></script>
+  <script src="builder.js"></script>
+  <script src="migrate.js"></script>
+  <script src="help.js"></script>
+</body>
+</html>
